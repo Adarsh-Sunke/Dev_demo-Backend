@@ -16,18 +16,18 @@ public class CorsConfig {
 
         CorsConfiguration config = new CorsConfiguration();
 
-        // ✅ Replace with your Netlify domain
+        // ✅ EXACT origin — NO trailing slash
         config.setAllowedOrigins(
                 List.of("http://localhost:3000/")
         );
 
-        config.setAllowedMethods(List.of(
-                "GET", "POST", "PUT", "DELETE", "OPTIONS"
-        ));
+        config.setAllowedMethods(
+                List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
+        );
 
         config.setAllowedHeaders(List.of("*"));
 
-        // REQUIRED for refresh-token cookies
+        // ✅ REQUIRED for cookies
         config.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
